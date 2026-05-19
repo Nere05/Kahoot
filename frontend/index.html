@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kahoot App</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-brand">Kahoot App</div>
+        <div class="nav-links">
+            <button class="nav-btn" data-view="home">Inicio</button>
+            <button class="nav-btn" data-view="games">Gestionar Juegos</button>
+            <button class="nav-btn" data-view="groups">Gestionar Grupos</button>
+            <button class="nav-btn" data-view="play">Jugar</button>
+            <button class="nav-btn" data-view="scores">Puntuaciones</button>
+        </div>
+    </nav>
+
+    <main id="main-content">
+
+        <!-- HOME -->
+        <section id="view-home" class="view active">
+            <h1>Bienvenido a Kahoot App</h1>
+            <p>Crea juegos de preguntas, forma grupos de jugadores y compite por la mejor puntuacion.</p>
+            <div class="home-cards">
+                <div class="card" data-view="games">
+                    <h3>Gestionar Juegos</h3>
+                    <p>Crea y edita juegos con preguntas personalizadas.</p>
+                </div>
+                <div class="card" data-view="groups">
+                    <h3>Gestionar Grupos</h3>
+                    <p>Crea grupos de jugadores para participar.</p>
+                </div>
+                <div class="card" data-view="play">
+                    <h3>Jugar</h3>
+                    <p>Selecciona un juego y un grupo para comenzar.</p>
+                </div>
+                <div class="card" data-view="scores">
+                    <h3>Puntuaciones</h3>
+                    <p>Consulta los resultados de las partidas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- GAMES -->
+        <section id="view-games" class="view">
+            <h1>Gestionar Juegos</h1>
+            <div class="section-actions">
+                <button id="btn-new-game" class="btn primary">+ Nuevo Juego</button>
+            </div>
+            <div id="new-game-form" class="form-card" style="display:none;">
+                <h3>Crear Nuevo Juego</h3>
+                <input type="text" id="game-title" placeholder="Titulo del juego" required>
+                <input type="text" id="game-desc" placeholder="Descripcion">
+                <div class="form-actions">
+                    <button id="btn-save-game" class="btn primary">Guardar</button>
+                    <button id="btn-cancel-game" class="btn secondary">Cancelar</button>
+                </div>
+            </div>
+            <div id="games-list"></div>
+
+            <div id="game-detail" style="display:none;">
+                <hr>
+                <h2 id="detail-title"></h2>
+                <p id="detail-desc"></p>
+                <h3>Preguntas</h3>
+                <div class="section-actions">
+                    <button id="btn-new-question" class="btn primary">+ Anadir Pregunta</button>
+                </div>
+                <div id="new-question-form" class="form-card" style="display:none;">
+                    <h4>Nueva Pregunta</h4>
+                    <input type="text" id="q-text" placeholder="Texto de la pregunta">
+                    <div class="options-group">
+                        <input type="text" id="q-opt-0" placeholder="Opcion 1">
+                        <input type="text" id="q-opt-1" placeholder="Opcion 2">
+                        <input type="text" id="q-opt-2" placeholder="Opcion 3">
+                        <input type="text" id="q-opt-3" placeholder="Opcion 4">
+                    </div>
+                    <label>Respuesta correcta:
+                        <select id="q-correct">
+                            <option value="0">Opcion 1</option>
+                            <option value="1">Opcion 2</option>
+                            <option value="2">Opcion 3</option>
+                            <option value="3">Opcion 4</option>
+                        </select>
+                    </label>
+                    <div class="form-actions">
+                        <button id="btn-save-question" class="btn primary">Guardar Pregunta</button>
+                        <button id="btn-cancel-question" class="btn secondary">Cancelar</button>
+                    </div>
+                </div>
+                <div id="questions-list"></div>
+            </div>
+        </section>
+
+        <!-- GROUPS -->
+        <section id="view-groups" class="view">
+            <h1>Gestionar Grupos</h1>
+            <div class="section-actions">
+                <button id="btn-new-group" class="btn primary">+ Nuevo Grupo</button>
+            </div>
+            <div id="new-group-form" class="form-card" style="display:none;">
+                <h3>Crear Nuevo Grupo</h3>
+                <input type="text" id="group-name" placeholder="Nombre del grupo" required>
+                <textarea id="group-players" placeholder="Nombres de jugadores (uno por linea)" rows="5"></textarea>
+                <div class="form-actions">
+                    <button id="btn-save-group" class="btn primary">Guardar</button>
+                    <button id="btn-cancel-group" class="btn secondary">Cancelar</button>
+                </div>
+            </div>
+            <div id="groups-list"></div>
+        </section>
+
+        <!-- PLAY -->
+        <section id="view-play" class="view">
+            <h1>Jugar</h1>
+            <div id="play-setup">
+                <label>Selecciona un juego:
+                    <select id="play-game-select"></select>
+                </label>
+                <label>Selecciona un grupo:
+                    <select id="play-group-select"></select>
+                </label>
+                <button id="btn-start-game" class="btn primary">Comenzar Partida</button>
+            </div>
+            <div id="play-area" style="display:none;">
+                <div id="play-header">
+                    <h2 id="play-game-title"></h2>
+                    <p id="play-question-counter"></p>
+                </div>
+                <div id="play-question-card" class="question-card">
+                    <h3 id="play-question-text"></h3>
+                    <div id="play-options"></div>
+                    <div id="play-players-area">
+                        <h4>Responder como:</h4>
+                        <select id="play-player-select"></select>
+                        <button id="btn-submit-answer" class="btn primary">Enviar Respuesta</button>
+                        <p id="play-feedback"></p>
+                    </div>
+                    <button id="btn-next-question" class="btn primary" style="display:none;">Siguiente Pregunta</button>
+                </div>
+                <div id="play-scores-area" style="display:none;">
+                    <h3>Puntuaciones</h3>
+                    <div id="play-scores-table"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCORES -->
+        <section id="view-scores" class="view">
+            <h1>Puntuaciones</h1>
+            <label>Selecciona una sesion de juego:
+                <select id="scores-session-select"></select>
+            </label>
+            <button id="btn-view-scores" class="btn primary">Ver Puntuaciones</button>
+            <div id="scores-result"></div>
+        </section>
+
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
